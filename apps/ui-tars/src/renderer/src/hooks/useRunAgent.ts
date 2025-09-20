@@ -4,14 +4,14 @@
  */
 import { toast } from 'sonner';
 
-import { Conversation } from '@ui-tars/shared/types';
+import { Conversation } from '@control/shared/types';
 import { getState } from '@renderer/hooks/useStore';
 
 import { usePermissions } from './usePermissions';
 import { useSetting } from './useSetting';
 import { api } from '@renderer/api';
 import { ConversationWithSoM } from '@/main/shared/types';
-import { Message } from '@ui-tars/shared/types';
+import { Message } from '@control/shared/types';
 import { Operator } from '@/main/store/types';
 
 const filterAndTransformWithMap = (

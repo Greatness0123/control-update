@@ -4,8 +4,8 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { IMAGE_PLACEHOLDER } from '@ui-tars/shared/constants';
-import { StatusEnum } from '@ui-tars/shared/types';
+import { IMAGE_PLACEHOLDER } from '@control/shared/constants';
+import { StatusEnum } from '@control/shared/types';
 
 import { useRunAgent } from '@renderer/hooks/useRunAgent';
 import { useStore } from '@renderer/hooks/useStore';
@@ -188,7 +188,7 @@ const ChatInput = ({
             </TooltipTrigger>
             <TooltipContent>
               <p className="whitespace-pre-line">
-                send last instructions when you done for ui-tars&apos;s
+                send last instructions when you done for control&apos;s
                 &apos;CALL_USER&apos;
               </p>
             </TooltipContent>

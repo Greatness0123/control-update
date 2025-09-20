@@ -24,7 +24,7 @@ import { UITarsHeader } from './nav-header';
 import { Operator } from '@main/store/types';
 import { useGlobalSettings, GlobalSettings } from '../Settings/global';
 import { useStore } from '../../hooks/useStore';
-import { StatusEnum } from '@ui-tars/sdk';
+import { StatusEnum } from '@control/sdk';
 import { NavDialog } from '../AlertDialog/navDialog';
 import { api } from '../../api';
 

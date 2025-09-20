@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { useEffect, useState, useImperativeHandle } from 'react';
-import { CheckCircle, XCircle, Loader2, EyeOff, Eye } from 'lucide-react';
+import { CheckCircle, XCircle, Loader2, EyeOff, Eye, Star } from 'lucide-react';
 import * as z from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -31,9 +31,35 @@ import { Input } from '@renderer/components/ui/input';
 import { Switch } from '@renderer/components/ui/switch';
 import { Alert, AlertDescription } from '@renderer/components/ui/alert';
 import { cn } from '@renderer/utils';
+import { Badge } from '@renderer/components/ui/badge';
 
 import { PresetImport, PresetBanner } from './preset';
 import { api } from '@/renderer/src/api';
+
+// Define recommended providers
+const RECOMMENDED_PROVIDERS = [
+  VLMProviderV2.ui_tars_1_0,
+  VLMProviderV2.ui_tars_1_5,
+  VLMProviderV2.doubao_1_5,
+  VLMProviderV2.doubao_1_5_vl,
+  VLMProviderV2.qwen,
+];
+
+// Provider-specific default base URLs
+const PROVIDER_DEFAULT_URLS = {
+  [VLMProviderV2.openai]: 'https://api.openai.com/v1',
+  [VLMProviderV2.claude]: 'https://api.anthropic.com/v1',
+  [VLMProviderV2.gemini]: 'https://generativelanguage.googleapis.com/v1',
+  [VLMProviderV2.qwen]: 'https://dashscope.aliyuncs.com/api/v1',
+};
+
+// Provider-specific default model names
+const PROVIDER_DEFAULT_MODELS = {
+  [VLMProviderV2.openai]: 'gpt-4-vision-preview',
+  [VLMProviderV2.claude]: 'claude-3-opus-20240229',
+  [VLMProviderV2.gemini]: 'gemini-pro-vision',
+  [VLMProviderV2.qwen]: 'qwen-vl-plus',
+};
 
 const formSchema = z.object({
   vlmProvider: z.nativeEnum(VLMProviderV2, {
@@ -82,6 +108,7 @@ export function VLMSettings({
       useResponsesApi: false,
     },
   });
+  
   useEffect(() => {
     if (Object.keys(settings).length) {
       form.reset({
@@ -102,6 +129,17 @@ export function VLMSettings({
       'vlmModelName',
       'useResponsesApi',
     ]);
+
+  // Update base URL and model name when provider changes
+  useEffect(() => {
+    if (newProvider && !newBaseUrl && PROVIDER_DEFAULT_URLS[newProvider]) {
+      form.setValue('vlmBaseUrl', PROVIDER_DEFAULT_URLS[newProvider]);
+    }
+    
+    if (newProvider && !newModelName && PROVIDER_DEFAULT_MODELS[newProvider]) {
+      form.setValue('vlmModelName', PROVIDER_DEFAULT_MODELS[newProvider]);
+    }
+  }, [newProvider, newBaseUrl, newModelName, form]);
 
   useEffect(() => {
     if (!autoSave) {
@@ -305,7 +343,15 @@ export function VLMSettings({
                     <SelectContent>
                       {Object.values(VLMProviderV2).map((provider) => (
                         <SelectItem key={provider} value={provider}>
-                          {provider}
+                          <div className="flex items-center">
+                            {provider}
+                            {RECOMMENDED_PROVIDERS.includes(provider) && (
+                              <Badge variant="secondary" className="ml-2">
+                                <Star className="h-3 w-3 mr-1 text-yellow-500" />
+                                Recommended
+                              </Badge>
+                            )}
+                          </div>
                         </SelectItem>
                       ))}
                     </SelectContent>

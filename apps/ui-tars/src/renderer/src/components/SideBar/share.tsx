@@ -18,12 +18,12 @@ import {
   AlertDialogTitle,
 } from '@renderer/components/ui/alert-dialog';
 import { DropdownMenuItem } from '@renderer/components/ui/dropdown-menu';
-import { ComputerUseUserData } from '@ui-tars/shared/types';
+import { ComputerUseUserData } from '@control/shared/types';
 import { reportHTMLContent } from '@renderer/utils/html';
 import { uploadReport } from '@renderer/utils/share';
 import { useStore } from '@renderer/hooks/useStore';
 import { useSetting } from '@renderer/hooks/useSetting';
-import { IMAGE_PLACEHOLDER } from '@ui-tars/shared/constants';
+import { IMAGE_PLACEHOLDER } from '@control/shared/constants';
 import { useSession } from '@renderer/hooks/useSession';
 import { chatManager } from '@renderer/db/chat';
 
@@ -199,7 +199,7 @@ export function ShareOptions({ sessionId }: { sessionId: string }) {
             <AlertDialogTitle>Share Report</AlertDialogTitle>
             <AlertDialogDescription>
               📢 Would you like to share your report to help us improve{' '}
-              <b>UI-TARS</b>? This includes your screen recordings and actions.
+              <b>Control</b>? This includes your screen recordings and actions.
               <br />
               <br />
               💡 We encourage you to create a clean and privacy-free desktop

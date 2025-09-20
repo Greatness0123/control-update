@@ -32,6 +32,15 @@ export const getModelVersion = (
       return UITarsModelVersion.DOUBAO_1_5_15B;
     case VLMProviderV2.doubao_1_5_vl:
       return UITarsModelVersion.DOUBAO_1_5_20B;
+    // For new providers, map to appropriate model versions
+    case VLMProviderV2.openai:
+      return UITarsModelVersion.V1_5; // OpenAI models are similar to V1.5
+    case VLMProviderV2.claude:
+      return UITarsModelVersion.V1_5; // Claude models are similar to V1.5
+    case VLMProviderV2.gemini:
+      return UITarsModelVersion.V1_5; // Gemini models are similar to V1.5
+    case VLMProviderV2.qwen:
+      return UITarsModelVersion.V1_5; // Qwen models are similar to V1.5
     default:
       return UITarsModelVersion.V1_0;
   }

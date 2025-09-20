@@ -35,6 +35,7 @@ import { FREE_MODEL_BASE_URL } from '../remote/shared';
 import { getAuthHeader } from '../remote/auth';
 import { ProxyClient } from '../remote/proxyClient';
 import { UITarsModelConfig } from '@ui-tars/sdk/core';
+import { ProviderType } from '@ui-tars/sdk/src/providers';
 
 export const runAgent = async (
   setState: (state: AppState) => void,
@@ -170,6 +171,8 @@ export const runAgent = async (
     apiKey: settings.vlmApiKey,
     model: settings.vlmModelName,
     useResponsesApi: settings.useResponsesApi,
+    // Map VLMProviderV2 to ProviderType
+    provider: mapVLMProviderToProviderType(settings.vlmProvider),
   };
   let modelAuthHdrs: Record<string, string> = {};
 
@@ -254,3 +257,23 @@ export const runAgent = async (
 
   afterAgentRun(settings.operator);
 };
+
+/**
+ * Maps VLMProviderV2 enum values to ProviderType enum values
+ * @param vlmProvider VLMProviderV2 enum value
+ * @returns ProviderType enum value
+ */
+function mapVLMProviderToProviderType(vlmProvider: string): string {
+  switch (vlmProvider) {
+    case 'OpenAI':
+      return ProviderType.OpenAI;
+    case 'Claude':
+      return ProviderType.Claude;
+    case 'Google Gemini':
+      return ProviderType.Gemini;
+    case 'Alibaba Qwen':
+      return ProviderType.Qwen;
+    default:
+      return ProviderType.UITars;
+  }
+}

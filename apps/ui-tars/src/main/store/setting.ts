@@ -38,7 +38,7 @@ export class SettingStore {
   public static getInstance(): ElectronStore<LocalStore> {
     if (!SettingStore.instance) {
       SettingStore.instance = new ElectronStore<LocalStore>({
-        name: 'ui_tars.setting',
+        name: 'control.setting',
         defaults: DEFAULT_SETTING,
       });
 
